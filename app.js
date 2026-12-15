@@ -67,8 +67,7 @@ async function slide(step){
  next.classList.add('active')
 }
 function modal(html){stopRotation();$('article').innerHTML=html;dialog.showModal()}
-function ask(id){let x=items.find(a=>a.id===id);modal(`<h2>${x?'제품 문의':'수리 상담'}</h2><b>${x?esc(x.name):'미싱도사 수리실'}</b><label>문의 내용 예시<textarea>${x?esc(x.name)+(x.sold?'와 비슷한 미싱이 있을까요?':'의 구성품과 시연 가능 시간을 알고 싶어요.'):'사용 중인 미싱의 밑실이 자주 엉켜요. 수리가 가능할까요?'}</textarea></label>시안에서는 문의가 전송되지 않습니다.<button class="primary" onclick="dialog.close()">확인</button>`)}
-function detail(x){main.innerHTML=`<div class="wrap"><div class="crumb"><a href="#">Home</a>　/　${link('brands')}</div><div class="product"><div class="gallery"><img id="big" src="${x.pics[0]}" alt="${esc(x.name)}"><div class="thumbs">${x.pics.map((src,i)=>`<button class="${i?'':'selected'}" onclick="photo(this)"><img alt="사진 ${i+1}" src="${src}"></button>`).join('')}</div></div><div class="info">${certificationMark(x)}${brandLinks(x)}　<span class="tag ${x.sold?'ended':''}">${x.sold?'판매완료':'판매중'}</span><h1>${esc(x.name)}</h1><b>${money(x)}</b><p><b>상품 설명 및 수리 내역</b><br>${esc(x.note)}</p>20년 경력의 미싱도사가 직접 점검합니다.<div class="actions"><button class="primary" onclick="ask(${x.id})">${x.sold?'비슷한 제품 문의':'이 제품 문의하기'}</button><a href="#all">목록 보기</a></div></div></div><div class="tabs"><a href="#photos" onclick="event.preventDefault();$('.story').scrollIntoView()">상세 사진</a></div><div class="story"><h2>${esc(x.name)}</h2>${x.pics.map((src,i)=>`<img src="${src}" alt="상세 사진 ${i+1}">${i===0?'<p>'+esc(x.note)+'</p>':''}`).join('')}<button class="primary" onclick="ask(${x.id})">제품 문의하기</button></div></div>`}
+function detail(x){main.innerHTML=`<div class="wrap"><div class="crumb"><a href="#">Home</a>　/　${link('brands')}</div><div class="product"><div class="gallery"><img id="big" src="${x.pics[0]}" alt="${esc(x.name)}"><div class="thumbs">${x.pics.map((src,i)=>`<button class="${i?'':'selected'}" onclick="photo(this)"><img alt="사진 ${i+1}" src="${src}"></button>`).join('')}</div></div><div class="info">${certificationMark(x)}${brandLinks(x)}　<span class="tag ${x.sold?'ended':''}">${x.sold?'판매완료':'판매중'}</span><h1>${esc(x.name)}</h1><b>${money(x)}</b><p><b>상품 설명 및 수리 내역</b><br>${esc(x.note)}</p>20년 경력의 미싱도사가 직접 점검합니다.<div class="actions"><a class="primary" href="#repair">${x.sold?'비슷한 제품 문의':'이 제품 문의하기'}</a><a href="#all">목록 보기</a></div></div></div><div class="tabs"><a href="#photos" onclick="event.preventDefault();$('.story').scrollIntoView()">상세 사진</a></div><div class="story"><h2>${esc(x.name)}</h2>${x.pics.map((src,i)=>`<img src="${src}" alt="상세 사진 ${i+1}">${i===0?'<p>'+esc(x.note)+'</p>':''}`).join('')}<a class="primary" href="#repair">제품 문의하기</a></div></div>`}
 function photo(el){$('#big').src=el.firstChild.src;$('.selected').className='';el.className='selected'}
 function shortcuts(){
  const links=[
@@ -96,15 +95,14 @@ function shortcuts(){
 const kakaoInfo='https://www.kakaocorp.com/page/service/service/KakaoTalk'
 async function repairPage(){
  main.innerHTML=`<div class="repair-page wrap">
-  <h1>미싱 수리 상담</h1>
-  <p>미싱도사가 증상을 듣고 수리 방법을 안내해 드립니다.</p>
+  <h1>구매 문의·수리 상담</h1>
+  <p>전화나 카카오톡으로 편하게 문의해 주세요.</p>
   <div class="repair-guide">
-   <h2>문의 전에 확인해 주세요</h2>
-   <ol>
-    <li><strong>미싱 모델명</strong><span>본체에 적힌 브랜드와 모델명을 알려 주세요.</span></li>
-    <li><strong>고장 증상</strong><span>언제부터 어떤 문제가 생겼는지 알려 주세요.</span></li>
-    <li><strong>사진이나 영상</strong><span>문제가 생긴 부분을 찍어 두시면 상담에 도움이 됩니다.</span></li>
-   </ol>
+   <h2>문의할 때 알려 주세요</h2>
+   <ul>
+    <li><strong>구매 문의</strong><span>관심 있는 상품명을 알려 주세요.</span></li>
+    <li><strong>수리 상담</strong><span>미싱 모델명과 고장 증상을 알려 주세요. 사진이나 영상이 있으면 상담에 도움이 됩니다.</span></li>
+   </ul>
   </div>
   <div class="repair-links">
    <a href="tel:01058911131"><span>전화 문의</span>010-5891-1131</a>

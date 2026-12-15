@@ -283,9 +283,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid #99631b;outline-offset
 .repair-page>p{margin:6px 0 30px;color:#716052;font-size:17px}
 .repair-guide{padding:30px 38px 15px;background:#f7f1e7;border:1px solid #e5d9c7;border-radius:18px;text-align:left}
 .repair-guide h2{margin:0 0 12px;text-align:left;font-size:21px}
-.repair-guide ol{list-style:none;margin:0;padding:0;counter-reset:steps}
-.repair-guide li{display:grid;grid-template-columns:30px 118px 1fr;gap:14px;align-items:center;counter-increment:steps;padding:20px 0;border-top:1px solid #e6d9c6;font-size:16px}
-.repair-guide li::before{content:counter(steps);display:grid;place-items:center;border-radius:50%;background:#e9dbc6;color:#614125;font-weight:700;width:30px;height:30px}
+.repair-guide ul{list-style:none;margin:0;padding:0}
+.repair-guide li{display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:baseline;padding:20px 0;border-top:1px solid #e6d9c6;font-size:16px}
 .repair-guide li span{color:#625344}
 .repair-links{display:flex;gap:16px;margin-top:24px}
 .repair-links a{display:flex;flex:1;align-items:center;justify-content:center;gap:10px;border-radius:12px;font-size:22px;font-weight:680;min-height:74px;color:white;background:#57351f;letter-spacing:-.02em}
@@ -300,9 +299,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid #99631b;outline-offset
  .repair-page>p{font-size:15px;margin:6px auto 20px;text-wrap:balance}
  .repair-guide{padding:20px 16px 6px}
  .repair-guide h2{font-size:18px}
- .repair-guide li{grid-template-columns:26px 1fr;gap:3px 10px;padding:14px 0}
- .repair-guide li::before{width:26px;height:26px;font-size:14px}
- .repair-guide li span{grid-column:2;font-size:15px}
+ .repair-guide li{grid-template-columns:1fr;gap:4px;padding:14px 0}
+ .repair-guide li span{font-size:15px}
  .repair-links{flex-direction:column;gap:10px;margin-top:16px}
  .repair-links a{font-size:20px;min-height:58px}
 }
+.story>a.primary{display:inline-block;padding:12px;border:1px solid var(--p);font-size:16px;font-weight:630;border-radius:6px}
