@@ -24,3 +24,8 @@ brand/mising-banner.png
 brand/mising-dosa.png
 brand/mising-dosa.svg
 photos/*
+.wrangler/
+.dev.vars*
+dist/
+wrangler.remote.jsonc
+*.local.json

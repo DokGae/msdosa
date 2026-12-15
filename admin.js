@@ -22,7 +22,7 @@ function storageMessage(err){
  if(err.name==='QuotaExceededError')return '저장 공간이 부족합니다. 사진 수를 줄이거나 기기 공간을 확보한 뒤 다시 저장해 주세요.'
  return err.name==='Error'?err.message:'저장하지 못했습니다. 기존 자료는 유지됩니다. 기기 저장 공간과 브라우저 설정을 확인해 주세요.'
 }
-const localHint='이 Mac의 로컬 서버에 저장됩니다.'
+const localHint='저장한 상품은 고객 화면에 반영됩니다.'
 function admin(){
  main.innerHTML=`<div class="wrap"><section class="catalog">
  <h1>상품 관리</h1><p class="local-hint">${localHint}</p>

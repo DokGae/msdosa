@@ -1,5 +1,5 @@
 const adminPage=location.pathname==='/admin'
-let csrfToken='',catalogVersion=0
+let csrfToken='',catalogVersion=0,remotePhotos=false
 const originalItems=[]
 async function api(path,body){
  const options=body?{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrfToken},body:JSON.stringify(body)}:{}
@@ -16,9 +16,15 @@ function applyCatalog(data){
  items=data.items??originalItems.slice()
  brands=data.brands??defaultBrands
 }
-function encodePicture(src){
+async function encodePicture(src){
  const blob=photoBlobs.get(src)||src
  if(!(blob instanceof Blob))return src
+ if(remotePhotos){
+  const response=await fetch('/api/upload',{method:'POST',body:blob,headers:{'Content-Type':'image/webp','X-CSRF-Token':csrfToken}})
+  if(response.status===401)location.replace('/admin')
+  if(!response.ok)throw new Error('사진을 저장하지 못했습니다. WebP 사진 한 장은 8MB 이하여야 합니다.')
+  return (await response.json()).path
+ }
  return new Promise((resolve,reject)=>{
   const reader=new FileReader()
   reader.onload=()=>resolve(reader.result)
@@ -67,7 +73,7 @@ async function importLocal(){
  const status=$('.notice-save')
  try{
   const {products,list}=await legacyCatalog()
-  modal(`<h2>기존 자료 가져오기</h2><p>기본 상품을 포함해 상품 ${products.length}개와 브랜드 ${list.length}개를 이 Mac의 서버에 저장합니다. 삭제한 예시 상품도 반영됩니다.</p><p>브라우저 원본은 그대로 남습니다. 서버에 처음 저장하기 전에 한 번만 가능합니다.</p><button id="import-confirm" class="primary">가져오기</button><button onclick="dialog.close()">취소</button>`)
+  modal(`<h2>기존 자료 가져오기</h2><p>기본 상품을 포함해 상품 ${products.length}개와 브랜드 ${list.length}개를 현재 사이트에 저장합니다. 삭제한 예시 상품도 반영됩니다.</p><p>브라우저 원본은 그대로 남습니다. 서버에 처음 저장하기 전에 한 번만 가능합니다.</p><button id="import-confirm" class="primary">가져오기</button><button onclick="dialog.close()">취소</button>`)
   $('#import-confirm').onclick=async e=>{
    e.target.disabled=true
    try{
@@ -85,7 +91,7 @@ function login(ready){
  <h1>관리자 로그인</h1>
  <label>아이디<input name="username" autocomplete="username" autocapitalize="none" required></label>
  <label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label>
- <div role="alert">${ready?'':'이 Mac에서 관리자 설정이 필요합니다.'}</div>
+ <div role="alert">${ready?'':'관리자 설정이 필요합니다.'}</div>
  <button class="primary" ${ready?'':'disabled'}>로그인</button>
  <a href="/">매장으로 돌아가기</a></form>`
  const form=$('.owner-login')
@@ -110,6 +116,7 @@ async function startStore(){
    for(const el of document.querySelectorAll('header,nav,.notice'))el.remove()
    document.title='미싱도사 | 관리자'
    const session=await api('session')
+   remotePhotos=session.storage==='r2'
    if(!session.csrf)return login(session.ready)
    csrfToken=session.csrf
    main.insertAdjacentHTML('beforebegin','<div class="owner-tools"><a href="#admin">상품 관리</a><a href="/">매장 보기</a><button id="logout">로그아웃</button></div>')
@@ -126,6 +133,6 @@ async function startStore(){
   onhashchange=render
   render()
  }catch(err){
-  main.innerHTML='<div class="wrap"><h2>로컬 서버에 연결할 수 없습니다.</h2><button class="primary" onclick="location.reload()">다시 시도</button></div>'
+  main.innerHTML='<div class="wrap"><h2>상품 정보를 불러오지 못했습니다.</h2><button class="primary" onclick="location.reload()">다시 시도</button></div>'
  }
 }
