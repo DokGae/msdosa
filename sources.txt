@@ -1,0 +1,9 @@
+0 https://www.singer.com/products/singer-hd500-classic-gold-sewing-machine
+1 https://www.singer.com/products/singer-heavy-duty-4452-rosewater-pink-sewing-machine
+2 https://www.singer.com/products/singer-4423-heavy-duty-sewing-machine
+3 https://www.singer.com/products/singer-heavy-duty-4423-meltwater-blue-sewing-machine
+4 https://www.singer.com/products/singer-s0080-serger
+5 https://www.singer.com/products/singer-quantum-stylist-9960-sewing-machine
+6 https://www.singer.com/products/singer-m3300-sewing-machine
+7 https://www.singer.com/products/singer-heavy-duty-4432-sewing-machine-black-special-edition
+8 https://www.singer.com/products/singer-patchwork-7285q-sewing-quilting-machine
