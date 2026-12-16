@@ -91,12 +91,12 @@
 /* 브랜드 필터와 관리 */
 .brand-page,.brand-admin,.brand-picker,.category,.info{overflow-wrap:anywhere}
 .brand-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;max-width:970px;margin:0 auto}
-.brand-filter a,.manage-brands,.brand-none{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:1px solid #ded2c0;background:white;border-radius:24px;font-size:16px;color:#543b27}
-.brand-filter a:hover,.manage-brands:hover,.brand-none:hover{background:#f5ead7}
+.brand-filter a,.brand-none{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:1px solid #ded2c0;background:white;border-radius:24px;font-size:16px;color:#543b27}
+.brand-filter a:hover,.brand-none:hover{background:#f5ead7}
 .brand-filter a[aria-current]{background:var(--p);color:white;border-color:var(--p)}
 .brand-empty{padding:70px 0;text-align:center;font-size:18px}
 .brand-empty a{display:block;margin:16px auto;text-decoration:underline;color:var(--gold)}
-.manage-brands,.brand-none{border-radius:9px;font-size:17px;font-weight:620;margin:-6px 0 18px;min-height:50px}
+.brand-none{border-radius:9px;font-size:17px;font-weight:620;margin:-6px 0 18px;min-height:50px}
 .brand-none{margin:16px 0}
 .brand-row{display:flex;align-items:center;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
 .brand-row a{flex:1;min-width:0;font-weight:600}
@@ -139,9 +139,38 @@
 .owner-login [role=alert]{color:#97391d;font-size:15px}
 .owner-login button{width:100%;font-size:18px;margin:8px auto 18px;min-height:52px}
 .owner-login a{display:block;text-align:center;font-size:15px;color:#714823}
-.owner-tools{display:flex;justify-content:space-between;align-items:center;max-width:780px;width:94%;margin:14px auto;font-size:16px;color:#593922}
-.owner-tools button,.catalog #import-local{background:white;border:1px solid #d7c8b6;border-radius:9px;color:#593922;margin:0;padding:10px 14px;width:auto;min-height:44px}
-.catalog #import-local{width:100%;margin-top:10px}
-.catalog #contact-settings{width:100%;margin-top:10px}
-.contact-form input{width:100%;font-size:16px;margin-top:8px}
+.owner-tools,.owner-nav{width:92%;max-width:780px;margin:auto;display:flex;align-items:center;color:#513722}
+.owner-tools{gap:18px;padding:16px 0;font-size:16px}
+.owner-tools strong{margin-right:auto;font-size:20px;letter-spacing:-.04em}
+.owner-tools button,.owner-tools a{display:flex;align-items:center;min-height:46px;font:inherit;color:inherit;width:auto;margin:0}
+.owner-tools button{background:white;border:1px solid #d7c8b6;border-radius:9px;padding:8px 14px}
+.owner-nav{background:#eee5da;padding:5px;gap:4px;border-radius:14px}
+.owner-nav a,.sale-tabs a{display:flex;align-items:center;justify-content:center;min-height:54px;flex:1;font-size:19px;font-weight:650;border-radius:10px}
+.owner-nav a:hover,.sale-tabs a:hover{background:#f6efe6}
+.owner-nav a[aria-current]{color:white;background:var(--p)}
+.owner-nav a:focus-visible,.sale-tabs a:focus-visible,.catalog-actions :focus-visible{outline:3px solid #99632d;outline-offset:2px}
+.catalog-actions{align-items:center;justify-content:space-between}
+.catalog-actions .primary{flex:none;padding-inline:22px}
+.brand-admin .catalog-actions{justify-content:center}
+.sale-tabs{display:flex;margin-bottom:14px;border-bottom:1px solid #dfd1bf}
+.sale-tabs a{gap:8px;border-radius:8px 8px 0 0;border-bottom:3px solid transparent;color:#706357}
+.sale-tabs span{background:#eee9e3;border-radius:20px;min-width:28px;padding:1px 7px;font-size:16px;text-align:center}
+.sale-tabs a[aria-current]{color:var(--p);border-color:currentColor;font-weight:750}
+.sale-tabs [aria-current] span{background:var(--p);color:white}
+.sale-empty{padding:56px 0;text-align:center;color:#695c50}
+.contact-form{margin:24px auto;max-width:580px;border:1px solid #e4d9cb;border-radius:14px;padding:26px;background:white}
+.contact-form label{font-weight:650}
+.contact-form input{display:block;width:100%;min-height:52px;font-size:17px;margin-top:10px;padding:12px}
+.contact-form p{font-size:16px;color:#695c50;line-height:1.6;word-break:keep-all;margin:12px 0 24px}
 .contact-form [role=alert]{color:#873322}
+.contact-form .primary{width:100%}
+@media(max-width:720px){
+ .owner-tools{gap:10px;padding:10px 0;font-size:15px}
+ .owner-tools strong{font-size:17px}
+ .owner-tools button{padding:6px 9px}
+ .owner-nav a{font-size:18px;min-height:49px}
+ .catalog-actions .primary{padding-inline:13px;min-height:50px}
+ .sale-tabs a{font-size:16px;gap:5px}
+ .sale-tabs span{font-size:15px;min-width:24px;padding:1px 5px}
+ .contact-form{padding:18px 14px}
+}

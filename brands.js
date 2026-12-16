@@ -65,7 +65,7 @@ function brandDialog(brand,remove=false,after=brandAdmin){
 function brandAdmin(){
  main.innerHTML=`<div class="wrap"><section class="catalog brand-admin">
  <h1>브랜드 관리</h1><p class="local-hint">여러 브랜드에 같은 상품을 등록할 수 있어요.</p>
- <div class="catalog-actions"><button class="primary" id="create-brand">＋ 브랜드 추가</button><a href="#admin">상품 관리</a></div>
+ <div class="catalog-actions"><button class="primary" id="create-brand">＋ 브랜드 추가</button></div>
  ${brands.map(b=>`<div class="brand-row"><a href="#brand-${b.id}">${esc(b.name)}<small>상품 ${items.filter(x=>x.brandIds.includes(b.id)).length}개</small></a>
  <button data-edit="${b.id}">이름 변경</button><button data-delete="${b.id}">삭제</button></div>`).join('')}
  <a class="brand-none" href="#brand-none">미분류 상품 ${items.filter(x=>!brandNames(x).length).length}개 보기 →</a></section></div>`
@@ -86,7 +86,7 @@ function brandPicker(form,item){
   form.querySelector('.chosen-brands').textContent=brands.filter(b=>chosen.has(b.id)).map(b=>b.name).join(', ')||'미분류'
  }
  form.querySelector('#add-brand').onclick=()=>brandDialog(null,false,id=>{
-  if(form.isConnected){chosen.add(id);draw()}
+  if(form.isConnected){chosen.add(id);draw();form.dispatchEvent(new Event('change'))}
  })
  return chosen
 }

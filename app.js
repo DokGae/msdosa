@@ -120,19 +120,31 @@ async function repairPage(){
   // 서버에서 주소를 불러오지 못하면 공식 소개 페이지를 유지한다.
  }
 }
-function render(){dialog.close();let k=location.hash.slice(1),x=items.find(a=>a.id===Number(k.slice(1)))
-const privateRoute=['admin','new','brand-admin'].includes(k)||/^e\d+$/.test(k)
+function render(){
+if(adminPage&&!allowAdminLeave()){
+ history.replaceState(null,'',location.pathname+(main.dataset.route||''))
+ return
+}
+adminChanged=()=>false
+dialog.close();let k=location.hash.slice(1),x=items.find(a=>a.id===Number(k.slice(1)))
+const privateRoute=['admin','admin-sold','settings','new','brand-admin'].includes(k)||/^e\d+$/.test(k)
 if(privateRoute&&!adminPage)return location.replace('/admin')
 if(adminPage){
  if(!csrfToken)return
  if(!k)k='admin'
  else if(!privateRoute)return location.assign('/#'+encodeURIComponent(k))
+ const section=['settings','brand-admin'].includes(k)?k:'admin'
+ for(const a of document.querySelectorAll('.owner-nav a')){
+  if(a.hash==='#'+section)a.setAttribute('aria-current','page')
+  else a.removeAttribute('aria-current')
+ }
 }
 if(['menu','search'].includes(k)){history.replaceState(null,'',location.pathname+(main.dataset.route||''));if(!main.innerHTML)render();if(k==='menu')return modal('<h2>메뉴</h2>'+$('nav').innerHTML);modal('<h2>미싱 검색</h2><input placeholder="모델명 입력"><div id="results"></div>');$('article input').oninput=e=>$('#results').innerHTML=items.filter(a=>a.name.toLowerCase().includes(e.target.value.toLowerCase())).map(a=>'<a href="#p'+a.id+'">'+esc(a.name)+'</a>').join('');return}
 editorCleanup?.();editorCleanup=null;stopRotation();requestId++;main.dataset.route=location.hash;
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('current',a.hash===location.hash));scrollTo(0,0)
 if(k==='repair')return repairPage()
-if(k==='admin')return admin()
+if(k==='admin'||k==='admin-sold')return admin(k==='admin-sold')
+if(k==='settings')return contactSettings()
 if(k==='brand-admin')return brandAdmin()
 if(k==='brands'||k.startsWith('brand-')||['home','heavy','over','quilt'].includes(k)){
  $('nav a[href="#brands"]').classList.add('current')

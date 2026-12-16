@@ -19,7 +19,7 @@ Python 서버는 127.0.0.1에만 바인딩합니다. 외부에 공개하거나 �
 
 ## 데이터 관리
 
-관리자 계정과 상품 데이터는 사용자 홈 아래 `Library/Application Support/MisingDosaPreview/shop.sqlite3`에 저장됩니다. 같은 사용자 계정에서 실행한 다른 체크아웃도 이 저장소를 공유합니다. 기존 브라우저 자료가 있다면 첫 저장 전에 [관리자 안내](ADMIN.md)를 확인하세요.
+관리자 계정과 상품 데이터는 사용자 홈 아래 `Library/Application Support/MisingDosaPreview/shop.sqlite3`에 저장됩니다. 같은 사용자 계정에서 실행한 다른 체크아웃도 이 저장소를 공유합니다. 상품 등록과 설정 방법은 [관리자 안내](ADMIN.md)를 확인하세요.
 
 ## 자산
 

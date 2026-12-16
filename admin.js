@@ -23,31 +23,45 @@ function storageMessage(err){
  return err.name==='Error'?err.message:'저장하지 못했습니다. 기존 자료는 유지됩니다. 기기 저장 공간과 브라우저 설정을 확인해 주세요.'
 }
 const localHint='저장한 상품은 고객 화면에 반영됩니다.'
-function admin(){
+let adminChanged=()=>false
+function allowAdminLeave(){
+ return !adminChanged()||confirm('저장하지 않은 내용이 사라집니다. 이동할까요?')
+}
+function admin(sold=false){
+ const count=items.filter(x=>x.sold).length
+ const rows=items.filter(x=>!!x.sold===sold)
  main.innerHTML=`<div class="wrap"><section class="catalog">
- <h1>상품 관리</h1><p class="local-hint">${localHint}</p>
- <div class="catalog-actions"><a class="primary" href="#new">＋ 새 상품 등록</a><a href="#all">판매 목록 보기</a></div>
- <a class="manage-brands" href="#brand-admin">브랜드 관리　›</a>
- <button id="contact-settings">카카오톡 상담 주소 설정</button>
- ${catalogVersion===0?'<button id="import-local">기존 브라우저 자료 가져오기</button>':''}
+ <div class="catalog-actions"><h1>상품 관리</h1><a class="primary" href="#new">＋ 새 상품 등록</a></div>
+ <div class="sale-tabs" role="navigation" aria-label="판매 상태">
+  <a href="#admin" ${sold?'':'aria-current="page"'}>판매중 제품 <span>${items.length-count}</span></a>
+  <a href="#admin-sold" ${sold?'aria-current="page"':''}>판매완료 제품 <span>${count}</span></a>
+ </div>
+ ${rows.length?'':`<p class="sale-empty">${sold?'판매완료':'판매중'} 제품이 없습니다.</p>`}
  <div role="status" class="notice-save">${esc(adminNotice)}</div>
- ${items.map(x=>`<div class="catalog-row">
+ ${rows.map(x=>`<div class="catalog-row">
  <a class="catalog-product" href="#p${x.id}"><img src="${x.pics[0]}" alt=""><div>${certificationMark(x)}<strong>${esc(x.name)}</strong><div class="catalog-price">${money(x)} <span class="${x.sold?'done':''}">${x.sold?'판매완료':'판매중'}</span></div></div></a>
  <div class="catalog-controls"><a href="#e${x.id}">수정</a><button data-id="${x.id}" data-action="${x.sold?'relist':'complete'}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${x.sold?'M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12h-3':'M3 12l6 6L21 5'}"/></svg>${x.sold?'다시 판매':'판매완료 처리'}</button></div>
  </div>`).join('')}</section></div>`
- $('#contact-settings').onclick=contactSettings
- if($('#import-local'))$('#import-local').onclick=importLocal
  adminNotice=''
  for(const btn of main.querySelectorAll('.catalog-controls button'))btn.onclick=async()=>{
   const x=items.find(v=>v.id===Number(btn.dataset.id))
-  btn.disabled=true
+  const controls=main.querySelectorAll(".catalog-controls button")
+  controls.forEach(b=>b.disabled=true)
   try{
    await commitProduct({...x,sold:!x.sold})
-   if(!btn.isConnected)return
+   if(!btn.isConnected){
+    // 저장을 기다리는 동안 다른 판매 탭을 연 경우 그 탭의 건수도 갱신한다.
+    if(main.querySelector('.sale-tabs'))admin(location.hash==='#admin-sold')
+    return
+   }
    const y=scrollY
-   admin();scrollTo(0,y)
-   main.querySelector('[data-id="'+x.id+'"]').focus({preventScroll:true})
-  }catch(e){btn.disabled=false;modal('<h2>저장 오류</h2><p>'+esc(storageMessage(e))+'</p>')}
+   adminNotice=x.name+(sold?' · 다시 판매를 시작했습니다.':' · 판매완료 처리했습니다.')
+   const index=Array.from(controls).indexOf(btn)
+   admin(sold);scrollTo(0,y)
+   const remaining=main.querySelectorAll('.catalog-controls button')
+   const next=remaining[Math.min(index,remaining.length-1)]||$('.sale-tabs [aria-current]')
+   next.focus({preventScroll:true})
+  }catch(e){controls.forEach(b=>b.disabled=false);modal('<h2>저장 오류</h2><p>'+esc(storageMessage(e))+'</p>')}
  }
 }
 
@@ -97,11 +111,17 @@ function edit(x){
  <textarea id="description" name="note" rows="7" placeholder="수리한 부분과 사용 상태를 편하게 적어 주세요." required>${esc(x?.note||'')}</textarea>
  ${x?'<button type="button" id="delete-product">이 상품 삭제</button>':''}
  </fieldset>
- <div class="save-bar"><button type="button" id="undo" hidden>사진 삭제 취소</button><div id="save-error" role="alert"></div><div><a href="#admin">취소</a><button type="submit" class="primary">${x?'수정 저장':'상품 저장'}</button></div></div>
+ <div class="save-bar"><button type="button" id="undo" hidden>사진 삭제 취소</button><div id="save-error" role="alert"></div><div><a href="#${x?.sold?'admin-sold':'admin'}">취소</a><button type="submit" class="primary">${x?'수정 저장':'상품 저장'}</button></div></div>
  </form></div>`
  const form=$('.editor'),get=s=>form.querySelector(s),files=get('#files'),price=form.elements.price,desc=form.elements.note,save=get('[type=submit]')
  const selectedBrands=brandPicker(form,x)
- let busy=false,saving=false
+ let busy=false,saving=false,dirty=false
+ adminChanged=()=>dirty||busy||saving
+ form.addEventListener('input',()=>dirty=true)
+ form.addEventListener('change',()=>dirty=true)
+ form.addEventListener('click',e=>{
+  if(e.target.closest('[data-move],[data-template],#undo'))dirty=true
+ },true)
  function discardDraft(){
   for(const url of added)if(!items.some(item=>item.pics.includes(url)))releasePhoto(url)
  }
@@ -187,7 +207,8 @@ function edit(x){
    saving=false
    if(!form.isConnected){discardDraft();return}
    adminNotice=remove?'상품을 삭제했습니다.':'상품을 저장했습니다.'
-   location.hash='admin'
+   dirty=false
+   location.hash=x?.sold?'admin-sold':'admin'
   }catch(e){
    saving=false
    if(!form.isConnected){discardDraft();return}
@@ -213,30 +234,34 @@ function edit(x){
 }
 
 async function contactSettings(){
- const status=$('.notice-save')
+ main.innerHTML=`<div class="wrap"><section class="catalog">
+  <h1>카카오톡 상담 주소</h1>
+  <form class="contact-form">
+   <label>오픈채팅 초대 링크<input type="url" maxlength="512" autocomplete="off" placeholder="https://open.kakao.com/o/…" disabled></label>
+   <p>주소를 비워 저장하면 카카오톡 공식 소개 페이지로 연결됩니다.</p>
+   <div role="alert"></div><div role="status" class="notice-save"></div>
+   <button class="primary" disabled>저장</button>
+  </form></section></div>`
+ const form=$('.contact-form'),input=form.querySelector('input'),submit=form.querySelector('button')
+ const error=form.querySelector('[role=alert]'),status=form.querySelector('[role=status]')
  try{
-  const {url}=await api('contact')
-  if(!status.isConnected)return
-  modal(`<h2>카카오톡 상담 주소</h2>
-   <form class="contact-form">
-    <label>오픈채팅 초대 링크<input type="url" maxlength="512" autocomplete="off" placeholder="https://open.kakao.com/o/…" value="${esc(url)}"></label>
-    <p>주소를 비워 저장하면 카카오톡 공식 소개 페이지로 연결됩니다.</p>
-    <div role="alert"></div><button class="primary">저장</button>
-    <button type="button" onclick="dialog.close()">취소</button>
-   </form>`)
-  const form=$('.contact-form')
+  let {url}=await api('contact')
+  if(!form.isConnected)return
+  input.value=url
+  input.disabled=submit.disabled=false
+  adminChanged=()=>input.value!==url
+  input.oninput=()=>{status.textContent=error.textContent=''}
   form.onsubmit=async e=>{
    e.preventDefault()
-   const submit=form.querySelector('button')
-   submit.disabled=true
+   const next=input.value.trim()
+   submit.disabled=input.disabled=true
+   error.textContent=status.textContent=''
    try{
-    await api('contact',{original:url,url:form.querySelector('input').value.trim()})
-    if(form.isConnected)dialog.close()
+    await api('contact',{original:url,url:next})
+    url=input.value=next
     status.textContent='상담 주소를 저장했습니다.'
-   }catch(err){
-    form.querySelector('[role=alert]').textContent=err.message
-    submit.disabled=false
-   }
+   }catch(err){error.textContent=err.message}
+   finally{submit.disabled=input.disabled=false}
   }
- }catch(err){status.textContent=err.message}
+ }catch(err){error.textContent=err.message}
 }
