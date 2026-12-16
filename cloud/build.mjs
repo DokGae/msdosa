@@ -6,7 +6,7 @@ process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read = name => readFileSync(name,'utf8')
 const files = [
   'index.html','style.css','admin.css','app.js','store.js','brands.js','admin.js',
-  'brand/mising-dosa-character.png','brand/mising-dosa-mark.png','brand/banner-mobile.png','brand/banner-pc.png',
+  'brand/mising-dosa-character.png','brand/ulsan-mising-dosa.png','brand/mising-dosa-mark.png','brand/banner-mobile.png','brand/banner-pc.png',
   'fonts/pretendard.css','fonts/LICENSE'
 ]
 for(const name of ['craft','ivory','vintage']){

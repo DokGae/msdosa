@@ -105,7 +105,7 @@ async function repairPage(){
    </ul>
   </div>
   <div class="repair-links">
-   <a href="tel:01058911131"><span>전화 문의</span>010-5891-1131</a>
+   <a href="tel:01099643388" aria-label="전화 문의 010-9964-3388"><span>전화 문의</span>010-9964-3388</a>
    <a class="repair-chat" target="_blank" rel="noopener noreferrer" href="${kakaoInfo}">
     <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6 2 1 6 1 11c0 3 2 5.8 5.5 7.4L5 23l5.6-3.1L12 20c6 0 11-4 11-9s-5-9-11-9Z"/></svg>
     카카오톡 문의하기
